@@ -2,11 +2,11 @@
 
 int main() {
   Queue q;
-  q.push(10);
-  q.push(20);
-  q.push(30);
+  q.enqueue(10);
+  q.enqueue(20);
+  q.enqueue(30);
   q.display();
-  std::cout << "pop returned value " << q.pop() << std::endl;
+  std::cout << "pop returned value " << q.dequeue() << std::endl;
   q.display();
 
   return 0;

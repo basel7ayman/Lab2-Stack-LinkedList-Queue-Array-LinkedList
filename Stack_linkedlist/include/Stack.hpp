@@ -3,13 +3,16 @@
 
 #include <iostream>
 
-#include "linkedList.hpp"
+#include "../include/node.hpp"
 
 #define LOG(str) std::cout << str << std::endl  // Macors
 
 class Stack {
  private:
-  LinkedList l;
+  // LinkedList l;
+  Node* head;
+  int count;
+  bool isEmpty();
 
  public:
   Stack();

@@ -2,21 +2,26 @@
 #define QUEUE_HPP
 
 #include <iostream>
+#include <stdexcept>
 
-#include "linkedList.hpp"
+#include "../include/node.hpp"
 
 #define LOG(str) std::cout << str << std::endl  // Macors
 
 class Queue {
  private:
-  LinkedList l;
+  Node* head;
+  Node* tail;
+  int count;
+  bool isEmpty();
 
  public:
   Queue();
   ~Queue();
 
-  void push(int data);
-  int pop();
+  void enqueue(int);
+  int dequeue();
+
   void display(void);
 };
 
