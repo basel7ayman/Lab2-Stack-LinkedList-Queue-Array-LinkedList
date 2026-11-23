@@ -26,7 +26,7 @@ int Queue::dequeue() {
   Node* current = tail;
 
   if (isEmpty())
-    throw std::out_of_range("stack is empty");
+    throw std::out_of_range("Queue is empty");
 
   else if (tail->prev == nullptr) {
     head = tail = nullptr;
