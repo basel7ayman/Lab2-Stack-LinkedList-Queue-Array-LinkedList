@@ -5,11 +5,10 @@
 
 #include "../include/node.hpp"
 
-#define LOG(str) std::cout << str << std::endl  // Macors
+#define LOG(str) std::cout << str << std::endl
 
 class Stack {
  private:
-  // LinkedList l;
   Node* head;
   int count;
   bool isEmpty();

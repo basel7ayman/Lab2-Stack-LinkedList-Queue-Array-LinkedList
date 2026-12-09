@@ -20,18 +20,18 @@ void Stack::push(int value) {
   }
 }
 int Stack::pop() {
+  if (isEmpty()) throw std::out_of_range("stack is empty");
+
   Node* current = head;
+  int data = current->data;
 
-  if (isEmpty())
-    throw std::out_of_range("stack is empty");
-
-  else if (head->next == nullptr) {
+  if (head->next == nullptr) {
     head = nullptr;
   } else {
-    head = head->next;
+    head = current->next;
     head->prev = nullptr;
   }
-  int data = current->data;
+
   delete current;
   return data;
 }
