@@ -42,6 +42,10 @@ Queue::~Queue() {
   delete[] items;
 }
 
+bool Queue::isEmpty() { return count == 0 ? true : false; }
+
+bool Queue::isFull() { return count == capacity ? true : false; }
+
 void Queue::enqueue(int data) {
   if (isFull())
     throw std::out_of_range("array is full");
@@ -58,6 +62,7 @@ int Queue::dequeue() {
     throw std::out_of_range("array is empty");
   else {
     value = items[front];
+    items[front] = 0;
     front = (front + 1) % capacity;
     count--;
     return value;
@@ -70,10 +75,6 @@ int Queue::peek() {
   else
     return items[front];
 }
-
-bool Queue::isEmpty() { return count == 0 ? true : false; }
-
-bool Queue::isFull() { return count == capacity ? true : false; }
 
 void Queue::display() {
   if (isEmpty()) throw std::out_of_range("array is empty");
